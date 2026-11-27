@@ -59,6 +59,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Robot
 .tt p{margin:4px 0}
 .tt ol{margin:4px 0 4px 20px}
 .tt .upd{text-align:right;color:var(--gr);font-size:12px;margin-top:10px}
+
+/* App 下载推荐弹窗 */
+.ap p{font-size:14px;line-height:1.7;color:var(--txt3);margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -151,6 +154,18 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Robot
 </div>
 </div>
 
+<!-- App 下载推荐弹窗 -->
+<div class="mo" id="apmo">
+<div class="mc ap">
+<h3>📱 试试 App 版</h3>
+<p>活动码提交 App：打开就能提，验证码、提交记录都在 App 里，更快更稳。</p>
+<div class="mb">
+<button class="bc" id="apLater">稍后再说</button>
+<button class="bo" id="apDl">下载 App</button>
+</div>
+</div>
+</div>
+
 <script>
 (function(){
 "use strict";
@@ -176,7 +191,21 @@ $tmo.addEventListener("click",function(e){if(e.target===$tmo)$tmo.classList.remo
 
 // 更新说明弹窗：首次访问自动展示，点击"我已知晓"后不再提示
 var $cmo=document.getElementById("cmo"),$cOk=document.getElementById("cOk");
-$cOk.addEventListener("click",function(){try{localStorage.setItem("ac_cl_354","1")}catch(e){}$cmo.classList.remove("on")});
+$cOk.addEventListener("click",function(){try{localStorage.setItem("ac_cl_354","1")}catch(e){}$cmo.classList.remove("on");showAppPromo()});
+
+// App 下载推荐弹窗：非苹果设备每次打开都弹；首次访问先弹更新说明，关掉后再弹这个
+var $apmo=document.getElementById("apmo");
+function isApple(){
+  var ua=navigator.userAgent||"";
+  if(/iPad|iPhone|iPod/.test(ua))return true;
+  if(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)return true;
+  if(/Macintosh|Mac OS X/.test(ua))return true;
+  return false;
+}
+function showAppPromo(){try{if(!isApple())$apmo.classList.add("on")}catch(e){}}
+document.getElementById("apLater").addEventListener("click",function(){$apmo.classList.remove("on")});
+document.getElementById("apDl").addEventListener("click",function(){location.href="/apk"});
+$apmo.addEventListener("click",function(e){if(e.target===$apmo)$apmo.classList.remove("on")});
 
 function sSt(t,c){$st.textContent=t;$st.className="st"+(c?" "+c:"")}
 function uBtn(){$s.disabled=!$i.value.trim()||!$k.checked||doing}
@@ -312,7 +341,9 @@ $i.addEventListener("input",uBtn);$k.addEventListener("change",uBtn);$s.addEvent
 document.getElementById("fm").addEventListener("submit",function(e){e.preventDefault();handleSubmit()});
 $i.addEventListener("keydown",function(e){if(e.key==="Enter"&&!$s.disabled)handleSubmit()});
 renderH();$app.style.opacity="1"
-try{if(!localStorage.getItem("ac_cl_354"))$cmo.classList.add("on")}catch(e){}
+var firstVisit=false;
+try{firstVisit=!localStorage.getItem("ac_cl_354")}catch(e){}
+if(firstVisit){$cmo.classList.add("on")}else{showAppPromo()}
 })()
 </script>
 </body>
