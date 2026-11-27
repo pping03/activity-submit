@@ -1,11 +1,1 @@
-{
-  "version": 2,
-  "builds": [
-    { "src": "api/proxy.js", "use": "@vercel/node" },
-    { "src": "index.html", "use": "@vercel/static" }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/proxy.js" },
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
-}
+{"builds":[{"src":"api/proxy.js","use":"@vercel/node"},{"src":"index.html","use":"@vercel/static"},{"src":"apk/index.html","use":"@vercel/static"},{"src":"apk/activity-code-app-v1.0.4.apk","use":"@vercel/static"}],"routes":[{"dest":"/api/proxy.js","src":"/api/(.*)"},{"dest":"/apk/index.html","src":"/apk"},{"dest":"/apk/$1","src":"/apk/(.*)"},{"dest":"/index.html","src":"/(.*)"}],"version":2}
